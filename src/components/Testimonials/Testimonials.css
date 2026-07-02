@@ -1,0 +1,154 @@
+.test-section {
+  background: radial-gradient(120% 120% at 50% 10%, #FFFFFF 60%, rgba(77, 182, 255, 0.08) 100%);
+  font-family: var(--font-body);
+  position: relative;
+}
+
+.test-container {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Glassmorphism Testimonial card */
+.test-card {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 4rem 3.5rem;
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.test-card::before {
+  content: '"';
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+  font-size: 8rem;
+  font-family: serif;
+  color: rgba(0, 91, 172, 0.06);
+  line-height: 1;
+}
+
+.test-stars {
+  display: flex;
+  gap: 0.25rem;
+  color: #FFB800;
+  margin-bottom: 1.5rem;
+  font-size: 1.15rem;
+}
+
+.test-text {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: var(--text-dark);
+  font-weight: 500;
+  margin-bottom: 2.5rem;
+  font-style: italic;
+}
+
+.test-profile {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.test-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+.test-profile-info h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.test-profile-info p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Navigation controls */
+.test-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.test-arrow-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.test-arrow-btn:hover {
+  background: var(--primary);
+  color: var(--text-white);
+  border-color: var(--primary);
+  transform: scale(1.05);
+}
+
+.test-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.test-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-color);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.test-dot.active {
+  background: var(--primary);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* Breakpoints adaptation */
+@media (max-width: 768px) {
+  .test-card {
+    padding: 3rem 2rem;
+  }
+  .test-text {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .test-card {
+    padding: 2.5rem 1.25rem;
+  }
+  .test-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .test-avatar {
+    width: 52px;
+    height: 52px;
+  }
+}

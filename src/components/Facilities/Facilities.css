@@ -1,0 +1,121 @@
+.fac-section {
+  background-color: var(--bg-primary);
+  font-family: var(--font-body);
+}
+
+.fac-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.fac-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.fac-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-normal);
+}
+
+.fac-card:hover {
+  transform: translateY(-5px);
+  background-color: var(--card-bg);
+  box-shadow: var(--shadow-premium);
+  border-color: rgba(22, 163, 74, 0.2);
+}
+
+.fac-card:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.fac-icon-container {
+  width: 56px;
+  height: 56px;
+  background-color: rgba(22, 163, 74, 0.08);
+  color: var(--accent);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: all var(--transition-normal);
+}
+
+.fac-card:hover .fac-icon-container {
+  background-color: var(--accent);
+  color: var(--text-white);
+}
+
+.fac-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.75rem;
+}
+
+.fac-desc {
+  font-size: 0.925rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.fac-specs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 1.25rem;
+}
+
+.fac-spec-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.fac-spec-item svg {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+/* Breakpoints adaptation */
+@media (max-width: 1024px) {
+  .fac-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .fac-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .fac-card {
+    padding: 2rem 1.5rem;
+  }
+}
